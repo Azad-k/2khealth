@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AfterAKI by 2K Health · Kidney follow-up after the hospital</title>
+<meta name="description" content="AfterAKI, by 2K Health, helps hospital care teams find patients who survived acute kidney injury, build a 90-day follow-up plan, hand it to the patient's own doctor, and track every step until the loop is closed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AfterAKI by 2K Health · Kidney follow-up after the hospital">
+<meta property="og:description" content="Software for hospital care teams that turns an acute kidney injury at discharge into a 90-day follow-up plan, handed to the patient's own doctor and tracked to completion.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23B8283C' stroke-width='5' stroke-dasharray='62 8' transform='rotate(-80 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F3F5F7;
+  --paper-2:#E7EBEF;
+  --ink:#0F1E33;
+  --ink-2:#34445A;
+  --muted:#56647A;
+  --rule:#C5CED8;
+  --accent:#B3263A;
+  --on-accent:#FFFFFF;
+  --accent-soft:#F5DADC;
+  --focus:#0F1E33;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1200px;
+  --gut:clamp(20px,5vw,64px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C192A;
+    --paper-2:#122339;
+    --ink:#E9EFF5;
+    --ink-2:#BAC7D5;
+    --muted:#91A0B3;
+    --rule:#2A3D55;
+    --accent:#FF7D6E;
+    --on-accent:#0C192A;
+    --accent-soft:#3A2130;
+    --focus:#FFFFFF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C192A;
+  --paper-2:#122339;
+  --ink:#E9EFF5;
+  --ink-2:#BAC7D5;
+  --muted:#91A0B3;
+  --rule:#2A3D55;
+  --accent:#FF7D6E;
+  --on-accent:#0C192A;
+  --accent-soft:#3A2130;
+  --focus:#FFFFFF;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:1.0625rem;line-height:1.6;
+  overflow-x:hidden;
+  font-variant-numeric:lining-nums;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-0.012em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:6px;z-index:10;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.src{font-size:.78rem;line-height:1.45;color:var(--muted);margin:0}
+.src cite{font-style:normal}
+.nw{white-space:nowrap}
+
+/* ---------- header ---------- */
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.45rem;font-weight:600;letter-spacing:-0.01em}
+.brand svg{width:26px;height:26px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.nav a{text-decoration:none;font-size:.94rem;color:var(--ink-2)}
+.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.theme{
+  appearance:none;border:1px solid var(--rule);background:transparent;color:var(--ink);
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none
+}
+.theme:hover{border-color:var(--ink-2)}
+.theme svg{width:18px;height:18px}
+
+/* ---------- buttons ---------- */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 24px;border-radius:999px;
+  font:600 1rem/1 var(--sans);text-decoration:none;border:2px solid var(--ink);
+}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- hero ---------- */
+.hero .wrap{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(32px,5vw,80px);align-items:center;
+  padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(56px,7vw,104px);
+}
+.hero h1{font-size:clamp(2.75rem,6.4vw,5.9rem);line-height:.98;letter-spacing:-0.028em;font-weight:500;max-width:11ch}
+.hero .lede{font-size:clamp(1.1rem,1.5vw,1.28rem);color:var(--ink-2);max-width:36em;margin:28px 0 34px;line-height:1.55}
+.hero .for{margin-top:28px;font-size:.92rem;color:var(--muted);max-width:34em}
+.dial{position:relative}
+.dial svg{width:100%;height:auto;overflow:visible}
+.dial .tick{stroke:var(--rule);stroke-width:2;stroke-linecap:round}
+.dial .tick.major{stroke:var(--muted);stroke-width:2.5}
+.dial .track{fill:none;stroke:var(--rule);stroke-width:8}
+.dial .arc{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round}
+.dial .m circle{fill:var(--paper);stroke:var(--muted);stroke-width:2;transition:fill .25s,stroke .25s}
+.dial .m text{fill:var(--muted);font:700 14px var(--sans);text-anchor:middle;dominant-baseline:central;transition:fill .25s}
+.dial .m.on circle{fill:var(--accent);stroke:var(--accent)}
+.dial .m.on text{fill:var(--on-accent)}
+.dial .c-small{fill:var(--muted);font:500 15px var(--sans);text-anchor:middle}
+.dial .c-num{fill:var(--ink);font:500 104px var(--serif);text-anchor:middle;letter-spacing:-3px}
+.dial .c-end{fill:var(--accent);font:italic 400 20px var(--serif);text-anchor:middle;transition:opacity .4s}
+.dial .t-label{fill:var(--muted);font:500 12.5px var(--sans);text-anchor:middle}
+.legend{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;font-size:.88rem;color:var(--ink-2)}
+.legend li{display:flex;gap:9px;align-items:baseline}
+.legend b{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);font-size:.7rem;font-weight:700;color:var(--muted);transform:translateY(3px)}
+.dial .src{margin-top:12px}
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:20px}
+.sec{padding:clamp(64px,9vw,128px) 0;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sec h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.04;letter-spacing:-0.022em}
+.sec-head p{color:var(--ink-2);margin:0;max-width:34em}
+
+/* problem */
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.meter{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:start}
+.meter svg{width:112px;height:112px}
+.meter .trk{fill:none;stroke:var(--rule);stroke-width:9}
+.meter .val{fill:none;stroke:var(--accent);stroke-width:9}
+.big{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,4.4vw,3.6rem);line-height:1;letter-spacing:-0.03em;display:block;margin-bottom:10px}
+.meter p{margin:0 0 10px;color:var(--ink-2);font-size:1rem;line-height:1.45}
+.meter p.src{font-size:.78rem;color:var(--muted)}
+.risk{margin-top:clamp(48px,6vw,80px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.risk h3{font-size:clamp(1.4rem,2.2vw,1.8rem);line-height:1.2}
+.risk h3 + p{margin-top:12px}
+.risk dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.risk dl div{border-left:3px solid var(--accent);padding-left:18px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.risk dt{color:var(--ink-2);font-size:1rem}
+.risk dd{margin:0}
+.risk .big{margin-bottom:6px}
+
+/* how it works: the loop */
+.loop{position:relative;padding:0 clamp(20px,2.4vw,36px) 92px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.loop::before{
+  content:"";position:absolute;left:0;right:0;top:27px;bottom:26px;
+  border:2px solid var(--rule);border-radius:56px;pointer-events:none;
+}
+.loop::after{ /* accent arc across the top: steps flow left to right */
+  content:"";position:absolute;left:56px;right:56px;top:27px;height:2px;background:var(--accent);
+}
+.step{position:relative;z-index:1}
+.step .n{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper);border:2px solid var(--accent);color:var(--accent);
+  font:500 1.6rem/1 var(--serif);margin-bottom:22px;
+}
+.step h3{font-size:1.5rem;line-height:1.15;margin-bottom:10px}
+.step p{color:var(--ink-2);font-size:.98rem;line-height:1.55;margin:0}
+.return{
+  margin:0;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:1;
+  background:var(--paper);padding:2px 16px;display:flex;align-items:center;gap:10px;
+  font-size:.92rem;color:var(--ink-2);white-space:nowrap
+}
+.return svg{width:22px;height:22px;color:var(--accent)}
+
+/* early data */
+.cohort{display:grid;gap:36px}
+.cohort .row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.cohort .row .big{margin:0}
+.cohort .row p{margin:0;color:var(--ink-2)}
+.dots{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:7px;max-width:380px}
+.dots span{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--muted)}
+.dots span.y{background:var(--accent);border-color:var(--accent)}
+.data .src{margin-top:24px}
+
+
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.person{display:flex;gap:20px;align-items:center;padding:24px 0;border-top:1px solid var(--rule)}
+.person .av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--accent);font:500 1.5rem/1 var(--serif);color:var(--ink)}
+.person h3{font-size:1.45rem;line-height:1.2}
+.person p{margin:2px 0 0;color:var(--ink-2)}
+
+/* closing band */
+.close{padding:clamp(64px,8vw,112px) 0;border-top:1px solid var(--rule)}
+.close .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.close h2{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.06;max-width:22ch}
+
+footer{background:var(--paper-2);padding:40px 0 48px;font-size:.86rem;color:var(--ink-2)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+footer p{margin:0 0 8px;max-width:72em}
+footer .brand{font-size:1.15rem}
+footer .brand svg{width:20px;height:20px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .meters{grid-template-columns:minmax(0,1fr)}
+  .meter{grid-template-columns:96px minmax(0,1fr);max-width:560px}
+  .meter svg{width:96px;height:96px}
+  .risk{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .loop::after{display:none}
+}
+@media (max-width:860px){
+  .nav a:not(.nav-proto){display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .dial{max-width:440px}
+  .sec-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .data,.who,.team{grid-template-columns:minmax(0,1fr)}
+  .layer{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .top .wrap{height:60px;gap:12px}
+  .nav{gap:12px}
+  .btn{width:100%}
+  .btns{flex-direction:column}
+  .legend{grid-template-columns:minmax(0,1fr)}
+  .loop{padding:0 20px 28px 0}
+  .steps{grid-template-columns:minmax(0,1fr);row-gap:36px}
+  .loop::before{left:27px;right:0;top:0;bottom:0;border-radius:28px}
+  .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;padding-top:24px}
+  .step .n{grid-row:span 3;margin:0}
+  .step:first-child{padding-top:24px}
+  .return{position:relative;left:auto;bottom:auto;transform:none;white-space:normal;background:none;padding:0;margin:32px 0 0 44px;align-items:flex-start}
+  .close .btns{width:100%}
+  .risk dl{grid-template-columns:minmax(0,1fr);gap:20px}
+  .dots{gap:5px}
+    footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (forced-colors:active){
+  .dial .arc,.meter .val{stroke:Highlight}
+  .dots span.y{background:Highlight}
+}
+
+/* ---- refinements ---- */
+.brand{white-space:nowrap}
+.brand-sub{font-weight:400;color:var(--muted)}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.theme{width:44px;height:44px}
+.person .av{border:1.5px solid var(--rule)}
+.risk dl div{border-left-color:var(--rule)}
+.person{align-items:flex-start}
+/* signature: a 90-day ruler as the section divider */
+.sec,.close{border-top:0;position:relative}
+.sec::before,.close::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:min(calc(var(--wrap) - 2*var(--gut)),calc(100% - 2*var(--gut)));
+  height:9px;pointer-events:none;
+  background:
+    linear-gradient(var(--rule),var(--rule)) top/100% 1px no-repeat,
+    repeating-linear-gradient(90deg,var(--muted) 0 1.5px,transparent 1.5px calc(100%/3)) top/100% 9px no-repeat,
+    repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/90)) top/100% 5px no-repeat}
+/* rules / agents / clinicians band */
+.layer{display:grid;gap:clamp(20px,4vw,56px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.layer p{margin:0;color:var(--ink-2)}
+.model{margin-top:clamp(56px,7vw,96px)}
+.model-title{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.1;letter-spacing:-0.015em;margin-bottom:20px}
+.layers{border-top:2px solid var(--ink)}
+.layer{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.layer h4{font:600 1.15rem/1.3 var(--sans);margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;font:600 .7rem/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);vertical-align:middle;white-space:nowrap}
+@media (max-width:860px){
+  .layer{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .brand{font-size:1.25rem}
+  .brand-sub{display:none}
+  .dial .t-label{font-size:15px}
+  .dial .c-small{font-size:18px}
+  .sec::before,.close::before{background:
+    linear-gradient(var(--rule),var(--rule)) top/100% 1px no-repeat,
+    repeating-linear-gradient(90deg,var(--muted) 0 1.5px,transparent 1.5px calc(100%/3)) top/100% 9px no-repeat,
+    repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/30)) top/100% 5px no-repeat}
+}
+
+/* ---- motion & polish ---- */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);transition:box-shadow .3s,border-color .3s}
+.top.scrolled{box-shadow:0 1px 0 var(--rule),0 8px 24px -18px rgba(15,30,51,.35)}
+section{scroll-margin-top:84px}
+.cohort{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}
+.data-note{margin-top:36px;max-width:60em}
+.btn{transition:transform .2s ease,filter .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-1px)}
+@media (max-width:860px){.cohort{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero h1,.js .hero .lede,.js .hero .btns,.js .hero .for,.js .hero .dial{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .js .hero .lede{animation-delay:.12s}
+  .js .hero .btns{animation-delay:.22s}
+  .js .hero .for{animation-delay:.32s}
+  .js .hero .dial{animation-name:fade;animation-duration:1.2s;animation-delay:.1s}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  .js [data-r]{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js [data-r].in{opacity:1;transform:none}
+  /* staggered children */
+  .js .meters>.meter,.js .steps>.step,.js .layers>.layer,.js .team>.person,.js .risk dl>div,.js .cohort>.row{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*120ms + 120ms)}
+  .js .in>.meter,.js .in .step,.js .in .layer,.js .in>.person,.js .in dl>div,.js .in>.row{opacity:1;transform:none}
+  /* the accent line across the steps draws left to right */
+  .js .loop::after{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.65,0,.35,1) .2s}
+  .js .loop.in::after{transform:scaleX(1)}
+  .js .loop .return{opacity:0;transition:opacity .8s ease 1.2s}
+  .js .loop.in .return{opacity:1}
+  /* section rulers draw in */
+  .js .sec::before,.js .close::before{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1)}
+  .js .sec.ruled::before,.js .close.ruled::before{clip-path:inset(0 0 0 0)}
+  .dots span{transition:background .35s ease,border-color .35s ease,transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .js .dots span.y:not(.on){background:transparent;border-color:var(--muted)}
+  .js .dots span.y.on{transform:scale(1.08)}
+}
+
+.nav-cta{padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink)!important;font-weight:600;min-height:40px!important;transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--ink);color:var(--paper)!important;text-decoration:none!important}
+.close .btns{align-items:center;gap:20px}
+.mail{color:var(--ink-2);text-underline-offset:4px;font-size:.98rem}
+.mail:hover{color:var(--ink)}
+@media (max-width:640px){.nav-cta{padding:0 12px;font-size:.88rem}.close .mail{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="2K Health home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="62 8" transform="rotate(-80 16 16)"/></svg>
+      2K Health <span class="brand-sub">· AfterAKI</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#data">Early data</a>
+      <a href="#team">Team</a>
+      <a class="nav-proto nav-cta" href="#contact" data-contact>Get in touch</a>
+      <button class="theme" type="button" id="theme" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div>
+      <h1 id="h-hero">Kidney follow-up that doesn’t get lost after the hospital</h1>
+      <p class="lede">Acute kidney injury (AKI) is a sudden drop in kidney function. It affects about 1&nbsp;in&nbsp;5 hospital patients, and most go home without the follow-up tests that catch lasting damage. AfterAKI helps hospitals build a 90-day kidney plan for each patient, send it to the patient’s own doctor, and track every step until it’s done.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact" data-contact>Get in touch</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <p class="for">For hospital care teams, starting with regional hospitals whose patients live in rural communities. In development and tested on open, de-identified data; not yet in clinical use.</p>
+    </div>
+
+    <figure class="dial" style="margin:0" aria-labelledby="dial-cap">
+      <svg viewBox="-10 -10 420 420" role="img" aria-labelledby="dial-title">
+        <title id="dial-title">A 90-day follow-up plan drawn as a loop: from discharge, six steps are completed in turn until the loop closes at day 90.</title>
+        <g id="ticks"></g>
+        <text class="t-label" x="200" y="-1">Discharge</text>
+        <circle class="track" cx="200" cy="200" r="158"/>
+        <circle class="arc" id="arc" cx="200" cy="200" r="158" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0" transform="rotate(-90 200 200)"/>
+        <g id="marks"></g>
+        <text class="c-small" x="200" y="146">Day</text>
+        <text class="c-num" id="dayNum" x="200" y="238">90</text>
+        <text class="c-end" id="dayEnd" x="200" y="276">loop closed</text>
+      </svg>
+      <figcaption id="dial-cap">
+        <ol class="legend">
+          <li><b>1</b>Call within 2 business days</li>
+          <li><b>2</b>Primary care visit</li>
+          <li><b>3</b>Creatinine recheck</li>
+          <li><b>4</b>Medication review</li>
+          <li><b>5</b>Urine albumin test</li>
+          <li><b>6</b>3-month creatinine</li>
+        </ol>
+        <p class="src">Illustrative plan. Kidney specialist referral added when needed. Timing is set for each patient.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="problem" aria-labelledby="h-problem">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <h2 id="h-problem">After discharge, key kidney tests are usually missed</h2>
+      <p>AKI often follows surgery or a serious illness. Most patients recover enough to go home, but the tests that catch lasting damage often don’t happen.</p>
+    </div>
+
+    <div class="meters" data-r>
+      <div class="meter">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="trk" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="18 2" transform="rotate(-89 60 60)"/>
+          <circle class="val" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="18 82" transform="rotate(-89 60 60)"/>
+        </svg>
+        <div>
+          <span class="big">1 in 5</span>
+          <p>hospital patients develop AKI.</p>
+          <p class="src">Source: <cite>Am J Nephrol 2021 (PubMed 34727542)</cite></p>
+        </div>
+      </div>
+      <div class="meter">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="trk" cx="60" cy="60" r="50"/>
+          <circle class="val" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="13.6 100" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div>
+          <span class="big" data-count="13.6" data-dec="1" data-suf="%">13.6%</span>
+          <p>of Medicare patients 65 and older with AKI had a urine albumin test within 3 months of leaving the hospital (2023).</p>
+          <p class="src">Source: <cite>Healthy People 2030, objective CKD-03 (USRDS data)</cite></p>
+        </div>
+      </div>
+      <div class="meter">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="trk" cx="60" cy="60" r="50"/>
+          <circle class="val" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="16 100" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div>
+          <span class="big" data-count="16" data-suf="%">16%</span>
+          <p>of Medicare patients with AKI saw a kidney specialist (nephrologist) within 6 months of leaving the hospital.</p>
+          <p class="src">Source: <cite>USRDS 2016 Annual Data Report</cite></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="risk" data-r>
+      <div>
+        <h3>What is at stake</h3>
+        <p class="src">Compared with similar patients who did not have AKI, survivors face higher long-term risks. Meta-analysis of about 2 million patients. Source: <cite>See et al., Kidney International 2019</cite></p>
+      </div>
+      <dl>
+        <div><dt>Chronic kidney disease</dt><dd><span class="big" data-count="2.7" data-dec="1" data-suf="×">2.7×</span></dd></div>
+        <div><dt>Kidney failure</dt><dd><span class="big" data-count="4.8" data-dec="1" data-suf="×">4.8×</span></dd></div>
+        <div><dt>Death</dt><dd><span class="big" data-count="1.8" data-dec="1" data-suf="×">1.8×</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <h2 id="h-how">How AfterAKI closes the loop</h2>
+      <p>Four steps, from the day a patient leaves the hospital to the day every test in their plan is done.</p>
+    </div>
+
+    <div class="loop" data-r>
+    <ol class="steps">
+      <li class="step">
+        <span class="n" aria-hidden="true">1</span>
+        <h3>Find</h3>
+        <p>Before discharge, AfterAKI reads each patient’s kidney blood tests (creatinine) and flags those that meet the criteria for AKI.</p>
+      </li>
+      <li class="step">
+        <span class="n" aria-hidden="true">2</span>
+        <h3>Plan</h3>
+        <p>It drafts a 90-day follow-up plan (a call, a primary care visit, kidney blood and urine tests, and a medication review) for a clinician to approve.</p>
+      </li>
+      <li class="step">
+        <span class="n" aria-hidden="true">3</span>
+        <h3>Hand off</h3>
+        <p>The approved plan goes to the patient’s own primary care doctor, however far away, with a plain-language message for the patient.</p>
+      </li>
+      <li class="step">
+        <span class="n" aria-hidden="true">4</span>
+        <h3>Track</h3>
+        <p>Every step is tracked. When one is overdue, AfterAKI flags it for the care team, who decide what to do next.</p>
+      </li>
+    </ol>
+      <p class="return">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/></svg>
+        Overdue steps go back to the care team
+      </p>
+    </div>
+
+    <div class="model" aria-labelledby="h-model" data-r>
+      <h3 id="h-model" class="model-title">Rules decide. Agents act. Clinicians approve.</h3>
+      <div class="layers">
+        <div class="layer">
+          <h4>Rules decide</h4>
+          <p>Written-out rules, built on international kidney guidelines (KDIGO) and expert consensus, decide who is flagged and what the plan needs, so anyone can see why.</p>
+        </div>
+        <div class="layer">
+          <h4>Agents act <span class="pill">In development</span></h4>
+          <p>AI agents will draft letters, reach out to patients, and chase overdue steps, the slow work care teams rarely have time for.</p>
+        </div>
+        <div class="layer">
+          <h4>Clinicians approve</h4>
+          <p>Nothing reaches a patient or another doctor until a clinician has reviewed it. They can edit, approve, or stop any plan or message.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="data" aria-labelledby="h-data">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <h2 id="h-data">An early signal in real records</h2>
+      <p>We ran the AfterAKI rules on open, de-identified hospital data. The same gap shows up.</p>
+    </div>
+    <div class="cohort" data-r>
+      <div class="row">
+        <span class="big" data-count="14" data-suf=" of 33">14 of 33</span>
+        <p>AKI survivors sent home had a creatinine recheck within 90 days.</p>
+        <div class="dots" role="img" aria-label="33 patients, 14 with a creatinine recheck within 90 days"></div>
+      </div>
+      <div class="row">
+        <span class="big">1 of 33</span>
+        <p>had a urine albumin test within 90 days.</p>
+        <div class="dots" role="img" aria-label="33 patients, 1 with a urine albumin test"></div>
+      </div>
+    </div>
+    <p class="src data-note">Small illustrative sample: 33 patients from the MIMIC-IV Clinical Database Demo v2.2 (PhysioNet). Tests done at other hospitals or clinics don’t appear in this data, and some rechecks may have happened during readmissions. Next, we will repeat the analysis on the full MIMIC-IV dataset.</p>
+  </div>
+</section>
+
+<section class="sec" id="team" aria-labelledby="h-team">
+  <div class="wrap">
+    <div class="sec-head" data-r>
+      <h2 id="h-team">Team</h2>
+    </div>
+    <div class="team" data-r>
+      <div class="person">
+        <span class="av" aria-hidden="true">AK</span>
+        <div>
+          <h3>Azad Khan, MD</h3>
+          <p>Co-founder · Physician</p>
+        </div>
+      </div>
+      <div class="person">
+        <span class="av" aria-hidden="true">AS</span>
+        <div>
+          <h3>Azkhan Abdus Salam</h3>
+          <p>Co-founder · Software developer · BSc (Hons) Computer Science candidate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="contact" aria-labelledby="h-close">
+  <div class="wrap">
+    <h2 id="h-close" data-r>Every AKI survivor deserves a plan that reaches home.</h2>
+    <div class="btns" data-r>
+      <a class="btn btn-primary" href="#contact" data-contact>Get in touch</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong>AfterAKI is in development. Not for clinical use. Not reviewed or cleared by the FDA.</strong></p>
+      <p>Early data: MIMIC-IV Clinical Database Demo v2.2 (PhysioNet, Open Database License).</p>
+      <p>Not affiliated with or endorsed by any hospital or university.</p>
+      <p>AfterAKI is a product of 2K Health. © 2026 2K Health.</p>
+    </div>
+    <span class="brand" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="62 8" transform="rotate(-80 16 16)"/></svg>
+      2K Health
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function current(){ return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function label(){ btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+  try { var saved = localStorage.getItem('afteraki-theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch(e){}
+  label();
+  btn.addEventListener('click', function(){
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('afteraki-theme', next); } catch(e){}
+    label();
+  });
+  mq.addEventListener && mq.addEventListener('change', label);
+
+  // Dial: 90 ticks, one per day
+  var NS = 'http://www.w3.org/2000/svg', C = 200;
+  var ticks = document.getElementById('ticks');
+  for (var d = 0; d < 90; d++){
+    var a = (d * 4 - 90) * Math.PI / 180, major = d % 30 === 0;
+    var r1 = major ? 174 : 180, r2 = 190;
+    var l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', (C + r1 * Math.cos(a)).toFixed(2));
+    l.setAttribute('y1', (C + r1 * Math.sin(a)).toFixed(2));
+    l.setAttribute('x2', (C + r2 * Math.cos(a)).toFixed(2));
+    l.setAttribute('y2', (C + r2 * Math.sin(a)).toFixed(2));
+    l.setAttribute('class', major ? 'tick major' : 'tick');
+    ticks.appendChild(l);
+  }
+  // Illustrative timing for the six plan steps (days after discharge)
+  var days = [2, 8, 14, 20, 42, 84], marks = document.getElementById('marks'), els = [];
+  days.forEach(function(day, i){
+    var a = (day * 4 - 90) * Math.PI / 180;
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'm on');
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', (C + 158 * Math.cos(a)).toFixed(2)); c.setAttribute('cy', (C + 158 * Math.sin(a)).toFixed(2)); c.setAttribute('r', 15);
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', (C + 158 * Math.cos(a)).toFixed(2)); t.setAttribute('y', (C + 158 * Math.sin(a) + 1).toFixed(2));
+    t.textContent = String(i + 1);
+    g.appendChild(c); g.appendChild(t); marks.appendChild(g); els.push({ g: g, day: day });
+  });
+
+  // The one motion: the loop draws itself from discharge to day 90
+  var arc = document.getElementById('arc'), num = document.getElementById('dayNum'), end = document.getElementById('dayEnd');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var DUR = 2800, t0 = null;
+  arc.setAttribute('stroke-dashoffset', '100'); end.style.opacity = '0'; num.textContent = '0';
+  els.forEach(function(e){ e.g.classList.remove('on'); });
+  function ease(x){ return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function frame(ts){
+    if (t0 === null) t0 = ts;
+    var p = Math.min(1, (ts - t0) / DUR), e = ease(p), day = Math.round(e * 90);
+    arc.setAttribute('stroke-dashoffset', (100 - e * 100).toFixed(3));
+    num.textContent = String(day);
+    els.forEach(function(m){ if (day >= m.day) m.g.classList.add('on'); });
+    if (p < 1) requestAnimationFrame(frame); else end.style.opacity = '1';
+  }
+  setTimeout(function(){ requestAnimationFrame(frame); }, 350);
+})();
+
+// Cohort dots: 33 patients each
+(function(){
+  var rows = document.querySelectorAll('.cohort .dots'), yes = [14, 1];
+  rows.forEach(function(el, r){
+    for (var i = 0; i < 33; i++){ var s = document.createElement('span'); if (i < yes[r]) s.className = 'y'; el.appendChild(s); }
+  });
+})();
+
+// ---- scroll motion: reveals, rulers, meters, counters, dots ----
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var top = document.querySelector('.top');
+  function onScroll(){ top.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  document.querySelectorAll('.meters,.steps,.layers,.team,.risk dl,.cohort').forEach(function(g){
+    Array.prototype.forEach.call(g.children, function(c, i){ c.style.setProperty('--i', i); });
+  });
+  if (reduce || !('IntersectionObserver' in window)){
+    document.querySelectorAll('[data-r]').forEach(function(e){ e.classList.add('in'); });
+    document.querySelectorAll('.dots span.y').forEach(function(d){ d.classList.add('on'); });
+    return;
+  }
+  function ease(x){ return 1 - Math.pow(1 - x, 3); }
+  function tween(ms, fn){ var t0 = null; function f(ts){ if(t0===null) t0 = ts; var p = Math.min(1,(ts-t0)/ms); fn(ease(p)); if(p<1) requestAnimationFrame(f); } requestAnimationFrame(f); }
+  function count(el){
+    var to = parseFloat(el.dataset.count), dec = +(el.dataset.dec||0), suf = el.dataset.suf||'';
+    tween(1400, function(e){ el.textContent = (to*e).toFixed(dec) + suf; });
+  }
+  function meter(m){
+    var c = m.querySelector('.val'); if(!c) return;
+    var parts = c.getAttribute('stroke-dasharray').split(/\s+/).map(Number), v = parts[0];
+    c.setAttribute('stroke-dasharray', '0 100');
+    setTimeout(function(){ tween(1400, function(e){ c.setAttribute('stroke-dasharray', (v*e).toFixed(2)+' '+(100 - v*e).toFixed(2)); }); }, 150 + (+m.style.getPropertyValue('--i'))*120);
+  }
+  // prepare: zero counters and meters before they are seen
+  document.querySelectorAll('[data-count]').forEach(function(el){ el.dataset.final = el.textContent; el.textContent = (0).toFixed(+(el.dataset.dec||0)) + (el.dataset.suf||''); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target; io.unobserve(el);
+      if (el.classList.contains('sec') || el.classList.contains('close')){ el.classList.add('ruled'); return; }
+      el.classList.add('in');
+      el.querySelectorAll('[data-count]').forEach(function(c, i){ setTimeout(function(){ count(c); }, 150 + i*120); });
+      if (el.classList.contains('meters')) el.querySelectorAll('.meter').forEach(meter);
+      el.querySelectorAll('.dots').forEach(function(d, r){
+        d.querySelectorAll('span.y').forEach(function(sp, i){ setTimeout(function(){ sp.classList.add('on'); }, 500 + r*300 + i*70); });
+      });
+    });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:0.15});
+  document.querySelectorAll('[data-r], .sec, .close').forEach(function(e){ io.observe(e); });
+})();
+
+// contact: the address is assembled only on click, so it never sits in the page source
+(function(){
+  var k = "bW9jLmxpYW1nQGtyb3cubmFoa2RhemE=";
+  function addr(){ return atob(k).split("").reverse().join(""); }
+  document.querySelectorAll("[data-contact]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      window.location.href = "mailto:" + addr() + "?subject=" + encodeURIComponent("AfterAKI by 2K Health");
+    });
+  });
+})();
+</script>
+</body>
+</html>
